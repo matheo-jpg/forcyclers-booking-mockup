@@ -1,0 +1,141 @@
+<!-- ===== ForCyclers — Booking page (Step 2 of 2). Paste into a GHL Custom Code / HTML element. ===== -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://assets.calendly.com" crossorigin>
+<link rel="preconnect" href="https://calendly.com" crossorigin>
+<link rel="dns-prefetch" href="https://calendly.com">
+<link rel="preload" href="https://assets.calendly.com/assets/external/widget.js" as="script">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+  /* RESET */
+  *, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
+  html { overflow-x:hidden; max-width:100vw; }
+  body { overflow-x:hidden; max-width:100vw; }
+
+  /* GHL CONTAINER RESET */
+  .page-content, .section, .row, .column,
+  .elSection, .elRow, .elColumn, .elSectionBlock,
+  [class*="col-"], [class*="col_"], [class*="column"] {
+    max-width:100% !important; overflow:visible !important;
+    padding-left:0 !important; padding-right:0 !important;
+    margin-left:0 !important; margin-right:0 !important;
+  }
+  .section, .elSection, .elSectionBlock {
+    border:none !important; box-shadow:none !important;
+    padding-top:0 !important; padding-bottom:0 !important;
+  }
+
+  /* FORCE INTER */
+  body, .fc-book-page, .fc-book-page * {
+    font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif !important;
+  }
+  body {
+    background:#ffffff !important; color:#080808 !important;
+    font-size:16px; line-height:1.6;
+    -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+  }
+
+  :root { --black:#080808; --blue:#003DA5; --blue-light:#1f5fd0; --blue-tint:#eaf0fb; }
+
+  /* HEADER — the isolated A/B variable: progress bar + headline + load note */
+  .fc-book-head { max-width:560px; margin:0 auto; padding:26px 20px 6px; }
+  .fc-bar { height:30px; background:var(--blue-tint); border-radius:999px; position:relative; overflow:hidden; margin-bottom:28px; }
+  .fc-bar .fill {
+    position:absolute; left:0; top:0; height:100%; width:92%; border-radius:999px;
+    background:repeating-linear-gradient(45deg,var(--blue),var(--blue) 11px,var(--blue-light) 11px,var(--blue-light) 22px);
+  }
+  .fc-bar .label {
+    position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+    font-size:12px; font-weight:700; color:#fff; letter-spacing:.06em; text-transform:uppercase;
+  }
+  .fc-book-head h1 { font-size:29px; line-height:1.16; font-weight:800; letter-spacing:-0.02em; text-align:center; margin-bottom:14px; }
+  .fc-book-head h1 .hl { color:var(--blue); }
+  .fc-loadnote { text-align:center; font-size:14px; font-weight:600; color:var(--blue); }
+
+  /* CALENDLY EMBED */
+  .fc-book-calendar-wrap { max-width:1000px; margin:12px auto 24px; padding:0 24px; }
+  .fc-book-calendar-wrap .calendly-inline-widget { min-width:320px; height:780px; }
+
+  /* SPACER — pushes footer below the fold */
+  .fc-book-spacer { height:64px; }
+
+  /* FOOTER (legal) */
+  .fc-book-footer { border-top:1px solid #eeeeee; padding:32px 24px 40px; text-align:center; background:#ffffff; }
+  .fc-book-footer-links { display:flex; justify-content:center; gap:28px; flex-wrap:wrap; margin-bottom:14px; }
+  .fc-book-footer-links a { font-size:11px; font-weight:400; color:#aaaaaa; text-decoration:none; letter-spacing:.04em; transition:color .2s; }
+  .fc-book-footer-links a:hover { color:var(--blue); }
+  .fc-book-footer-copy { font-size:10px; color:#cccccc; line-height:1.6; max-width:600px; margin:0 auto; letter-spacing:.02em; }
+
+  @media (max-width:600px) {
+    .fc-book-head { padding:22px 16px 4px; }
+    .fc-book-head h1 { font-size:25px; }
+    .fc-book-calendar-wrap { padding:0 12px; margin:8px auto 16px; }
+    .fc-book-calendar-wrap .calendly-inline-widget { height:920px; }
+    .fc-book-spacer { height:40px; }
+  }
+</style>
+
+<div class="fc-book-page">
+
+  <div class="fc-book-head">
+    <div class="fc-bar"><div class="fill"></div><div class="label">Step 2 of 2</div></div>
+    <h1>Schedule your <span class="hl">Performance Diagnostic</span></h1>
+    <div class="fc-loadnote">If the calendar doesn't show right away, give it a few seconds to load.</div>
+  </div>
+
+  <div class="fc-book-calendar-wrap">
+    <!-- Calendly inline widget — initialised in JS below so name/email from the Typeform redirect are prefilled -->
+    <div id="fc-calendly" class="calendly-inline-widget" style="min-width:320px;"></div>
+  </div>
+
+  <div class="fc-book-spacer"></div>
+
+  <div class="fc-book-footer">
+    <div class="fc-book-footer-links">
+      <a href="/privacy-policy">Privacy Policy</a>
+      <a href="/terms-of-service">Terms of Service</a>
+    </div>
+    <div class="fc-book-footer-copy">
+      ForCyclers LLC, 131 Continental Dr, Suite 305, Newark, DE 19713
+    </div>
+  </div>
+
+</div>
+
+<script src="https://assets.calendly.com/assets/external/widget.js"></script>
+<script>
+  /* Prefill Calendly with the invitee's name + email passed from the Typeform
+     redirect (?first_name=...&last_name=...&email=...), so they don't retype. */
+  (function () {
+    var BASE = 'https://calendly.com/d/cxww-fy6-m66/free-performance-diagnostic?hide_event_type_details=1&hide_gdpr_banner=1';
+    var p = new URLSearchParams(window.location.search);
+    var firstName = (p.get('first_name') || '').trim();
+    var lastName = (p.get('last_name') || '').trim();
+    var email = (p.get('email') || '').trim();
+    var fullName = (firstName + ' ' + lastName).trim();
+    function init() {
+      if (!window.Calendly || !Calendly.initInlineWidget) { return setTimeout(init, 50); }
+      Calendly.initInlineWidget({
+        url: BASE,
+        parentElement: document.getElementById('fc-calendly'),
+        prefill: { name: fullName, firstName: firstName, lastName: lastName, email: email }
+      });
+    }
+    init();
+  })();
+</script>
+<script>
+  /* When a time slot is picked, Calendly swaps to the details step but the page
+     scroll stays put. Bring the form + Schedule button into view on mobile. */
+  window.addEventListener('message', function (e) {
+    if (typeof e.origin !== 'string' || e.origin.indexOf('calendly.com') === -1) return;
+    if (!e.data || typeof e.data !== 'object' || e.data.event !== 'calendly.date_and_time_selected') return;
+    var w = document.querySelector('.calendly-inline-widget');
+    if (!w) return;
+    setTimeout(function () {
+      var target = w.offsetTop + w.offsetHeight - window.innerHeight;
+      window.scrollTo({ top: Math.max(target, 0), behavior: 'smooth' });
+    }, 300);
+  });
+</script>
