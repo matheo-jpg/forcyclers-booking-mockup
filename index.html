@@ -3,16 +3,17 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ForCyclers — Book your Performance Diagnostic</title>
+<title>ForCyclers — Schedule your Performance Diagnostic</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root{
     --ink:#0a0a0a;
-    --gray:#4b5563;
+    --gray:#6b7280;
     --line:#e5e7eb;
     --blue:#1d4ed8;
+    --blue-light:#2a57e0;
     --blue-deep:#1e3a8a;
     --blue-tint:#eef2ff;
     --bg:#ffffff;
@@ -20,29 +21,36 @@
   *{box-sizing:border-box;margin:0;padding:0;-webkit-text-size-adjust:100%;}
   body{
     font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;
-    color:var(--ink);background:var(--bg);
-    line-height:1.45;
+    color:var(--ink);background:var(--bg);line-height:1.45;
   }
-  .progress{height:5px;background:var(--line);width:100%;}
-  .progress span{display:block;height:100%;width:92%;background:var(--blue);}
-  .wrap{max-width:480px;margin:0 auto;padding:22px 20px 56px;}
-  .step{font-size:12px;font-weight:600;letter-spacing:.04em;color:var(--gray);text-transform:uppercase;margin:18px 0 12px;}
+  .wrap{max-width:480px;margin:0 auto;padding:26px 20px 48px;}
 
-  h1{font-size:28px;line-height:1.18;font-weight:800;letter-spacing:-0.02em;margin-bottom:12px;}
+  /* Progress bar — Copy Mastery DA, in ForCyclers blue (not red) */
+  .bar{
+    height:30px;background:var(--blue-tint);border-radius:999px;
+    position:relative;overflow:hidden;margin-bottom:30px;
+  }
+  .bar .fill{
+    position:absolute;left:0;top:0;height:100%;width:92%;border-radius:999px;
+    background:repeating-linear-gradient(45deg,var(--blue),var(--blue) 11px,var(--blue-light) 11px,var(--blue-light) 22px);
+  }
+  .bar .label{
+    position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+    font-size:12px;font-weight:700;color:#fff;letter-spacing:.06em;text-transform:uppercase;
+  }
+
+  h1{
+    font-size:29px;line-height:1.16;font-weight:800;letter-spacing:-0.02em;
+    text-align:center;margin-bottom:14px;
+  }
   h1 .hl{color:var(--blue);}
-  .sub{font-size:16px;color:var(--gray);font-weight:500;margin-bottom:16px;}
 
   .loadnote{
-    display:flex;gap:9px;align-items:flex-start;
-    background:var(--blue-tint);border-radius:10px;
-    padding:11px 13px;font-size:13.5px;color:var(--blue-deep);
-    font-weight:500;margin-bottom:18px;
+    text-align:center;font-size:14px;font-weight:600;color:var(--blue-deep);
+    margin-bottom:22px;
   }
-  .loadnote b{font-weight:700;}
-  .dot{width:8px;height:8px;border-radius:50%;background:var(--blue);margin-top:6px;flex:0 0 auto;animation:pulse 1.1s infinite;}
-  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
 
-  /* Calendly placeholder (mimics the real widget height/look) */
+  /* Calendly placeholder (mimics the real widget). Replace with the inline embed. */
   .cal{
     border:1px solid var(--line);border-radius:14px;
     padding:22px 16px 26px;text-align:center;min-height:430px;
@@ -58,40 +66,22 @@
   .grid .d.today{color:var(--ink);font-weight:700;}
   .cal .tz{font-size:12px;color:var(--gray);margin-top:18px;}
   .cal .tag{display:inline-block;font-size:11px;color:var(--gray);background:#f3f4f6;border-radius:6px;padding:4px 10px;margin-top:14px;}
-
-  .divider{height:1px;background:var(--line);margin:32px 0;}
-
-  h2{font-size:17px;font-weight:700;margin-bottom:10px;letter-spacing:-0.01em;}
-  .list p{font-size:15px;color:var(--gray);margin-bottom:9px;padding-left:18px;position:relative;}
-  .list p::before{content:"";position:absolute;left:0;top:9px;width:6px;height:6px;border-radius:50%;background:var(--blue);}
-
-  .commit{background:#fafafa;border:1px solid var(--line);border-radius:12px;padding:15px 16px;margin-top:6px;}
-  .commit h2{margin-bottom:6px;}
-  .commit p{font-size:14px;color:var(--gray);}
-
-  .proof-lead{font-size:18px;font-weight:700;line-height:1.3;margin-bottom:6px;}
-  .proof-sub{font-size:14.5px;color:var(--gray);margin-bottom:18px;}
-  .tcard{background:#f8f9fb;border-radius:12px;padding:15px 16px;margin-bottom:12px;}
-  .tcard q{font-size:15px;color:var(--ink);font-style:normal;display:block;margin-bottom:8px;quotes:none;}
-  .tcard .who{font-size:13px;color:var(--gray);font-weight:600;}
-
-  .close{font-size:16px;font-weight:600;text-align:center;margin-top:26px;line-height:1.4;}
 </style>
 </head>
 <body>
-  <div class="progress"><span></span></div>
   <div class="wrap">
 
-    <div class="step">Step 2 of 2</div>
-
-    <!-- ABOVE THE FOLD: kept minimal so the calendar is reachable fast on mobile -->
-    <h1>You're in. Now lock in your <span class="hl">Performance Diagnostic</span>.</h1>
-    <p class="sub">Pick a time below. We find what's capping your speed and map the next 12 weeks to get you back to the front of the group, without adding hours to your week.</p>
-
-    <div class="loadnote">
-      <span class="dot"></span>
-      <span>Your calendar is loading right below. <b>Give it a few seconds to appear,</b> then choose the day and time that work for you.</span>
+    <!-- HEADER: progress bar, step inside it -->
+    <div class="bar">
+      <div class="fill"></div>
+      <div class="label">Step 2 of 2</div>
     </div>
+
+    <!-- HEADLINE -->
+    <h1>Schedule your <span class="hl">Performance Diagnostic</span></h1>
+
+    <!-- PRE-SHOT: warns the calendar may take a second -->
+    <div class="loadnote">If the calendar doesn't show right away, give it a few seconds to load.</div>
 
     <!-- ===== REPLACE THIS BLOCK WITH THE REAL CALENDLY INLINE EMBED ===== -->
     <div class="cal">
@@ -109,40 +99,6 @@
       <div class="tag">Calendly inline embed goes here</div>
     </div>
     <!-- ===== END CALENDLY BLOCK ===== -->
-
-    <div class="divider"></div>
-
-    <h2>What happens on the call</h2>
-    <div class="list">
-      <p>We look at where your riding is now and where you want it in 12 weeks.</p>
-      <p>We pinpoint why you've plateaued, even with all the training you're already putting in.</p>
-      <p>You leave with a clear 12-week plan, whether or not we end up working together.</p>
-    </div>
-
-    <div class="commit">
-      <h2>One thing before you book</h2>
-      <p>Only pick a time you can keep. We hold these slots for riders who are serious, and we don't reschedule no-shows.</p>
-    </div>
-
-    <div class="divider"></div>
-
-    <div class="proof-lead">We take on only a handful of new riders each month.</div>
-    <div class="proof-sub">Every plan is built around one rider's data, schedule and goals. Here's what that's done for riders like you.</div>
-
-    <div class="tcard">
-      <q>"Stuck at the same FTP for two seasons. Three months in, I'm pulling away on the climbs I used to get dropped on."</q>
-      <div class="who">Mike, 54</div>
-    </div>
-    <div class="tcard">
-      <q>"I didn't think I had time to train more. Turns out I didn't need to. Same hours, completely different legs."</q>
-      <div class="who">Thomas, 48</div>
-    </div>
-    <div class="tcard">
-      <q>"First structured plan that actually fit my life instead of fighting it."</q>
-      <div class="who">Bryan, 51</div>
-    </div>
-
-    <div class="close">They were exactly where you are a few months ago.<br>The next 12 weeks can be yours. Pick your time above.</div>
 
   </div>
 </body>
